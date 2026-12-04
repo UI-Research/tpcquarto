@@ -126,6 +126,14 @@ See [`template-slides-beamer.qmd`](template-slides-beamer.qmd) for a full exampl
 
 **Custom classes:** the same as `tpc-revealjs` (`.two-col` / `.col`, `.section-slide`, `.box-teal`, `.box-deepblue`, `.box-light`, `.note-box`, `.figure-label`). A level-one `#` heading also produces a dark blue section divider slide.
 
+**Options:** `smaller: true` shrinks body text to 70 percent and leaves headings at full size, as it does in `tpc-revealjs`.
+
+```yaml
+format:
+  tpc-beamer:
+    smaller: true
+```
+
 ---
 
 ## Planned Formats

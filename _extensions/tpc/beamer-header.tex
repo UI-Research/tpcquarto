@@ -8,6 +8,11 @@
 \usepackage{colortbl}
 \usepackage{tabularx}
 
+% ── Text scale ──────────────────────────────────────────────────────────────
+% beamer.lua sets \tpcscale to 0.7 when the document sets smaller: true, as the RevealJS format does. Body text scales and headings do not.
+\providecommand{\tpcscale}{1}
+\newcommand{\tpcsize}[2]{\fontsize{\fpeval{#1*\tpcscale}}{\fpeval{#2*\tpcscale}}\selectfont}
+
 % ── Brand colors (shared/_brand.scss) ───────────────────────────────────────
 \definecolor{tpcdeepblue}{RGB}{23,74,124}
 \definecolor{tpcteal}{RGB}{0,139,176}
@@ -49,6 +54,10 @@
 \setbeamertemplate{itemize items}{\raisebox{0.2ex}{\scalebox{0.75}{\textbullet}}}
 \setbeamercolor{itemize item}{fg=black}
 \setbeamercolor{itemize subitem}{fg=black}
+% RevealJS keeps nested bullets at full size and marks them with small squares.
+\setbeamerfont{itemize/enumerate subbody}{size=\normalsize}
+\setbeamerfont{itemize/enumerate subsubbody}{size=\normalsize}
+\setbeamertemplate{itemize subitem}{\raisebox{0.3ex}{\rule{0.28em}{0.28em}}}
 \setbeamertemplate{enumerate items}[default]
 \setbeamercolor{enumerate item}{fg=black}
 \setlength{\parskip}{0.45em}
@@ -57,12 +66,20 @@
 \exhyphenpenalty=10000
 \makeatletter
 \beamer@centeredfalse
-\renewcommand{\normalsize}{\@setfontsize\normalsize{13.7}{17.5}}
+\renewcommand{\tiny}{\@setfontsize\tiny{\fpeval{7.3*\tpcscale}}{\fpeval{9*\tpcscale}}}
+\renewcommand{\scriptsize}{\@setfontsize\scriptsize{\fpeval{9.4*\tpcscale}}{\fpeval{11.5*\tpcscale}}}
+\renewcommand{\footnotesize}{\@setfontsize\footnotesize{\fpeval{10.7*\tpcscale}}{\fpeval{13*\tpcscale}}}
+\renewcommand{\small}{\@setfontsize\small{\fpeval{11.9*\tpcscale}}{\fpeval{15*\tpcscale}}}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{\fpeval{13.7*\tpcscale}}{\fpeval{17.5*\tpcscale}}}
+\renewcommand{\large}{\@setfontsize\large{\fpeval{16*\tpcscale}}{\fpeval{20*\tpcscale}}}
+\renewcommand{\Large}{\@setfontsize\Large{\fpeval{19.2*\tpcscale}}{\fpeval{23*\tpcscale}}}
+\renewcommand{\LARGE}{\@setfontsize\LARGE{\fpeval{23*\tpcscale}}{\fpeval{27*\tpcscale}}}
+\renewcommand{\huge}{\@setfontsize\huge{\fpeval{27.5*\tpcscale}}{\fpeval{33*\tpcscale}}}
 \makeatother
 \setlength{\leftmargini}{4.6mm}
 \setlength{\labelsep}{2mm}
 % Pandoc marks short lists with \tightlist. The RevealJS slides space their bullets more widely.
-\def\tightlist{\setlength{\itemsep}{2.4mm}\setlength{\parskip}{0pt}}
+\def\tightlist{\setlength{\itemsep}{\fpeval{2.4*\tpcscale}mm}\setlength{\parskip}{0pt}}
 
 % ── Section slides: deep blue background, white text ────────────────────────
 % Frame options are not grouped, so every frame resets these colors through the "t" key that beamer applies before the frame's own options. \setbeamercolor runs its own \setkeys, so the outer key prefix is saved and restored around it.
@@ -158,10 +175,10 @@
 \newtcolorbox{tpcboxteal}{tpcbox, colback=tpcteal, coltext=white}
 \newtcolorbox{tpcboxdeepblue}{tpcbox, colback=tpcdeepblue, coltext=white}
 \newtcolorbox{tpcboxlight}{tpcbox, colback=tpcboxgray, coltext=black}
-\newtcolorbox{tpcnotebox}{tpcbox, sharp corners, colback=tpcboxgray, coltext=black, borderline west={0.9mm}{0pt}{tpcpoppy}, top=2.8mm, bottom=2.8mm, fontupper=\fontsize{10}{13}\selectfont}
+\newtcolorbox{tpcnotebox}{tpcbox, sharp corners, colback=tpcboxgray, coltext=black, borderline west={0.9mm}{0pt}{tpcpoppy}, top=2.8mm, bottom=2.8mm, fontupper=\tpcsize{10}{13}}
 
 % ── Figure label ────────────────────────────────────────────────────────────
-\newenvironment{tpcfigurelabel}{\par\color{tpcpoppy}\tpclabelfont\fontsize{9.5}{11}\selectfont}{\par}
+\newenvironment{tpcfigurelabel}{\par\color{tpcpoppy}\tpclabelfont\tpcsize{9.5}{11}}{\par}
 
 % ── Tables (built by beamer.lua) ────────────────────────────────────────────
 \newcommand{\tpcheadrule}{\arrayrulecolor{tpcteal}\specialrule{0.25mm}{0pt}{0pt}}

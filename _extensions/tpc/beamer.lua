@@ -24,7 +24,8 @@ function Meta(meta)
   header_file:close()
   local includes = meta["header-includes"] or pandoc.List()
   if includes.t ~= "List" then includes = pandoc.List({ includes }) end
-  includes:insert(1, pandoc.MetaBlocks({ latex("\\def\\tpcextdir{" .. ext_dir .. "}\n" .. header) }))
+  local scale = meta.smaller and "\\def\\tpcscale{0.7}\n" or ""
+  includes:insert(1, pandoc.MetaBlocks({ latex("\\def\\tpcextdir{" .. ext_dir .. "}\n" .. scale .. header) }))
   meta["header-includes"] = includes
   return meta
 end
@@ -89,7 +90,7 @@ function Table(tbl)
   end
 
   local lines = {
-    "{\\fontsize{10.3}{12.5}\\selectfont\\setlength{\\tabcolsep}{1.2mm}\\renewcommand{\\arraystretch}{1.35}",
+    "{\\tpcsize{10.3}{12.5}\\setlength{\\tabcolsep}{1.2mm}\\renewcommand{\\arraystretch}{1.35}",
     "\\begin{tabularx}{\\textwidth}{" .. column_spec .. "}",
   }
   if #simple.headers > 0 then
