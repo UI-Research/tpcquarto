@@ -21,3 +21,8 @@ contributes:
       slide-number: true
       controls: true
       progress: true
+    pptx:
+      reference-doc: pptx-reference.pptx
+      slide-level: 2
+      filters:
+        - pptx-boxes.lua
