@@ -9,7 +9,7 @@
 \usepackage{tabularx}
 
 % ── Text scale ──────────────────────────────────────────────────────────────
-% beamer.lua sets \tpcscale to 0.7 when the document sets smaller: true, as the RevealJS format does. Body text scales and headings do not.
+% beamer.lua sets \tpcscale to 0.7 when the document sets smaller: true, as the RevealJS format does. Body text and the title slide scale. Slide headings do not.
 \providecommand{\tpcscale}{1}
 \newcommand{\tpcsize}[2]{\fontsize{\fpeval{#1*\tpcscale}}{\fpeval{#2*\tpcscale}}\selectfont}
 
@@ -145,12 +145,12 @@
   \vspace*{0pt plus 1.5fill}
   \centering\setlength{\parskip}{0pt}
   {\color{tpcteal}\hrule height 0.75mm}\vskip4.5mm
-  {\color{tpcdeepblue}\fontsize{23}{27}\selectfont\bfseries\MakeUppercase{\inserttitle}\par}\vskip1.5mm
+  {\color{tpcdeepblue}\tpcsize{23}{27}\bfseries\inserttitle\par}\vskip1.5mm
   \ifx\insertsubtitle\@empty\else
-    {\color{tpcdarkgray}\fontsize{14}{17}\selectfont\insertsubtitle\par}\vskip3.4mm
+    {\color{tpcdarkgray}\tpcsize{14}{17}\insertsubtitle\par}\vskip3.4mm
   \fi
-  {\color{tpcdarkgray}\fontsize{10.5}{13}\selectfont\insertauthor\par}\vskip0.5mm
-  {\color{tpclightgray}\fontsize{10}{12}\selectfont\insertdate\par}%
+  {\color{tpcdarkgray}\tpcsize{10.5}{13}\insertauthor\par}\vskip0.5mm
+  {\color{tpclightgray}\tpcsize{10}{12}\insertdate\par}%
   \vspace*{\fill}
 }
 
