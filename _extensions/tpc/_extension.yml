@@ -26,3 +26,11 @@ contributes:
       slide-level: 2
       filters:
         - pptx-boxes.lua
+    beamer:
+      pdf-engine: xelatex
+      aspectratio: 32
+      fontsize: 14pt
+      slide-level: 2
+      section-titles: false
+      filters:
+        - beamer.lua

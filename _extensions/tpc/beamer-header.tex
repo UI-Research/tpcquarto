@@ -1,0 +1,185 @@
+% TPC beamer theme. beamer.lua defines \tpcextdir before this file so that fonts and logo resolve wherever the extension is installed.
+
+\usepackage{fontspec}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{tabularx}
+
+% ── Text scale ──────────────────────────────────────────────────────────────
+% beamer.lua sets \tpcscale to 0.7 when the document sets smaller: true, as the RevealJS format does. Body text and the title slide scale. Slide headings do not.
+\providecommand{\tpcscale}{1}
+\newcommand{\tpcsize}[2]{\fontsize{\fpeval{#1*\tpcscale}}{\fpeval{#2*\tpcscale}}\selectfont}
+
+% ── Brand colors (shared/_brand.scss) ───────────────────────────────────────
+\definecolor{tpcdeepblue}{RGB}{23,74,124}
+\definecolor{tpcteal}{RGB}{0,139,176}
+\definecolor{tpcpoppy}{RGB}{240,87,62}
+\definecolor{tpclightgray}{RGB}{188,190,192}
+\definecolor{tpcdarkgray}{RGB}{92,88,89}
+\definecolor{tpcboxgray}{RGB}{227,228,229}
+\definecolor{tpcrowgray}{RGB}{110,110,110}
+\definecolor{tpccode}{RGB}{71,88,171}
+
+% ── Fonts ───────────────────────────────────────────────────────────────────
+\setsansfont{AvenirTPC}[
+  Path = \tpcextdir fonts/,
+  Extension = .ttf,
+  UprightFont = *-Regular,
+  BoldFont = *-Bold,
+  ItalicFont = *-Italic,
+  BoldItalicFont = *-BoldItalic
+]
+\newfontfamily\tpclabelfont{AvenirTPC}[
+  Path = \tpcextdir fonts/,
+  Extension = .ttf,
+  UprightFont = *-Bold,
+  LetterSpace = 5
+]
+\setmonofont{Inconsolatazi4-Regular.otf}[BoldFont = Inconsolatazi4-Bold.otf, Scale = MatchLowercase]
+\renewcommand{\familydefault}{\sfdefault}
+\usefonttheme{professionalfonts}
+\let\tpcoldtexttt\texttt
+\renewcommand{\texttt}[1]{\textcolor{tpccode}{\tpcoldtexttt{#1}}}
+
+% ── Page and colors ─────────────────────────────────────────────────────────
+\setbeamersize{text margin left=6.5mm, text margin right=6.5mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{structure}{fg=tpcdeepblue}
+\setbeamercolor{alerted text}{fg=tpcpoppy}
+\hypersetup{colorlinks=true, urlcolor=tpcteal, linkcolor=tpcteal}
+\setbeamertemplate{itemize items}{\raisebox{0.2ex}{\scalebox{0.75}{\textbullet}}}
+\setbeamercolor{itemize item}{fg=black}
+\setbeamercolor{itemize subitem}{fg=black}
+% RevealJS keeps nested bullets at full size and marks them with small squares.
+\setbeamerfont{itemize/enumerate subbody}{size=\normalsize}
+\setbeamerfont{itemize/enumerate subsubbody}{size=\normalsize}
+\setbeamertemplate{itemize subitem}{\raisebox{0.3ex}{\rule{0.28em}{0.28em}}}
+\setbeamertemplate{enumerate items}[default]
+\setbeamercolor{enumerate item}{fg=black}
+\setlength{\parskip}{0.45em}
+\frenchspacing
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\makeatletter
+\beamer@centeredfalse
+\renewcommand{\tiny}{\@setfontsize\tiny{\fpeval{7.3*\tpcscale}}{\fpeval{9*\tpcscale}}}
+\renewcommand{\scriptsize}{\@setfontsize\scriptsize{\fpeval{9.4*\tpcscale}}{\fpeval{11.5*\tpcscale}}}
+\renewcommand{\footnotesize}{\@setfontsize\footnotesize{\fpeval{10.7*\tpcscale}}{\fpeval{13*\tpcscale}}}
+\renewcommand{\small}{\@setfontsize\small{\fpeval{11.9*\tpcscale}}{\fpeval{15*\tpcscale}}}
+\renewcommand{\normalsize}{\@setfontsize\normalsize{\fpeval{13.7*\tpcscale}}{\fpeval{17.5*\tpcscale}}}
+\renewcommand{\large}{\@setfontsize\large{\fpeval{16*\tpcscale}}{\fpeval{20*\tpcscale}}}
+\renewcommand{\Large}{\@setfontsize\Large{\fpeval{19.2*\tpcscale}}{\fpeval{23*\tpcscale}}}
+\renewcommand{\LARGE}{\@setfontsize\LARGE{\fpeval{23*\tpcscale}}{\fpeval{27*\tpcscale}}}
+\renewcommand{\huge}{\@setfontsize\huge{\fpeval{27.5*\tpcscale}}{\fpeval{33*\tpcscale}}}
+\makeatother
+\setlength{\leftmargini}{4.6mm}
+\setlength{\labelsep}{2mm}
+% Pandoc marks short lists with \tightlist. The RevealJS slides space their bullets more widely.
+\def\tightlist{\setlength{\itemsep}{\fpeval{2.4*\tpcscale}mm}\setlength{\parskip}{0pt}}
+
+% ── Section slides: deep blue background, white text ────────────────────────
+% Frame options are not grouped, so every frame resets these colors through the "t" key that beamer applies before the frame's own options. \setbeamercolor runs its own \setkeys, so the outer key prefix is saved and restored around it.
+\newif\iftpcsection
+\makeatletter
+\newcommand{\tpc@setsectioncolors}[2]{%
+  \let\tpc@kvprefix\KV@prefix
+  \setbeamercolor{background canvas}{bg=#1}%
+  \setbeamercolor{normal text}{fg=#2}%
+  \usebeamercolor[fg]{normal text}%
+  \let\KV@prefix\tpc@kvprefix
+}
+\let\tpc@topkey\KV@beamerframe@t
+\def\KV@beamerframe@t#1{\tpc@topkey{#1}\tpcsectionfalse\tpc@setsectioncolors{white}{black}}
+\define@key{beamerframe}{tpcsection}[true]{%
+  \tpcsectiontrue
+  \tpc@setsectioncolors{tpcdeepblue}{white}%
+  \beamer@frametopskip=0pt plus 1fill\relax
+  \beamer@framebottomskip=0pt plus 1fill\relax
+}
+\makeatother
+
+% ── Slide number (top right) ────────────────────────────────────────────────
+\setbeamertemplate{headline}{%
+  \vskip1.6mm
+  \hfill{\fontsize{6.5}{8}\selectfont\iftpcsection\color{tpclightgray}\else\color{tpcdarkgray}\fi\insertframenumber\ /\ \inserttotalframenumber}\hspace*{3mm}%
+}
+
+% ── Logo and progress bar (bottom) ──────────────────────────────────────────
+\setbeamertemplate{footline}{%
+  \hfill\includegraphics[height=4.2mm]{\tpcextdir logo.png}\hspace*{2mm}%
+  \par\vskip1.8mm
+  \begin{tikzpicture}
+    \fill[tpclightgray] (0,0) rectangle (\paperwidth,0.45mm);
+    \ifnum\inserttotalframenumber>1
+      \fill[tpcteal] (0,0) rectangle ({\paperwidth*(\insertframenumber-1)/(\inserttotalframenumber-1)},0.45mm);
+    \fi
+  \end{tikzpicture}%
+}
+
+% ── Frame titles: deep blue with a thin teal rule ───────────────────────────
+\setbeamertemplate{frametitle}{%
+  \iftpcsection\else
+    \vskip-1.5mm
+    {\color{tpcdeepblue}\fontsize{17.5}{21}\selectfont\bfseries\insertframetitle\par}%
+    \nointerlineskip\vskip2.2mm
+    {\color{tpcteal}\hrule height 0.2mm}%
+    \vskip-3mm
+  \fi
+}
+
+% Section slides center the title with the body, so beamer.lua places this heading at the top of the frame body.
+\newcommand{\tpcsectionheading}{%
+  {\color{white}\fontsize{17.5}{21}\selectfont\bfseries\insertframetitle\par}%
+  \nointerlineskip\vskip2.2mm
+  {\color{tpcteal}\hrule height 0.2mm}%
+  \vskip1mm
+}
+
+\makeatletter
+% ── Title slide ─────────────────────────────────────────────────────────────
+\setbeamertemplate{title page}{%
+  \vspace*{0pt plus 1.5fill}
+  \centering\setlength{\parskip}{0pt}
+  {\color{tpcteal}\hrule height 0.75mm}\vskip4.5mm
+  {\color{tpcdeepblue}\tpcsize{23}{27}\bfseries\inserttitle\par}\vskip1.5mm
+  \ifx\insertsubtitle\@empty\else
+    {\color{tpcdarkgray}\tpcsize{14}{17}\insertsubtitle\par}\vskip3.4mm
+  \fi
+  {\color{tpcdarkgray}\tpcsize{10.5}{13}\insertauthor\par}\vskip0.5mm
+  {\color{tpclightgray}\tpcsize{10}{12}\insertdate\par}%
+  \vspace*{\fill}
+}
+
+\makeatother
+
+% ── Section pages created by level-one headings ─────────────────────────────
+\setbeamertemplate{section page}{%
+  {\color{white}\fontsize{17.5}{21}\selectfont\bfseries\insertsectionhead\par}%
+  \nointerlineskip\vskip2.2mm
+  {\color{tpcteal}\hrule height 0.2mm}%
+}
+\AtBeginSection[]{%
+  \begin{frame}[tpcsection]
+    \sectionpage
+  \end{frame}
+}
+
+% ── Callout boxes ───────────────────────────────────────────────────────────
+\tcbset{
+  tpcbox/.style={enhanced, breakable=false, sharp corners=all, arc=0.6mm, rounded corners, boxrule=0pt, frame hidden, left=1.8mm, right=1.8mm, top=3.2mm, bottom=3.2mm, boxsep=0pt, before skip=1.5mm, after skip=1.5mm, before upper={\setlength{\parskip}{0.3em}}}
+}
+\newtcolorbox{tpcboxteal}{tpcbox, colback=tpcteal, coltext=white}
+\newtcolorbox{tpcboxdeepblue}{tpcbox, colback=tpcdeepblue, coltext=white}
+\newtcolorbox{tpcboxlight}{tpcbox, colback=tpcboxgray, coltext=black}
+\newtcolorbox{tpcnotebox}{tpcbox, sharp corners, colback=tpcboxgray, coltext=black, borderline west={0.9mm}{0pt}{tpcpoppy}, top=2.8mm, bottom=2.8mm, fontupper=\tpcsize{10}{13}}
+
+% ── Figure label ────────────────────────────────────────────────────────────
+\newenvironment{tpcfigurelabel}{\par\color{tpcpoppy}\tpclabelfont\tpcsize{9.5}{11}}{\par}
+
+% ── Tables (built by beamer.lua) ────────────────────────────────────────────
+\newcommand{\tpcheadrule}{\arrayrulecolor{tpcteal}\specialrule{0.25mm}{0pt}{0pt}}
+\newcommand{\tpcrowrule}{\arrayrulecolor{tpcrowgray}\specialrule{0.12mm}{0pt}{0pt}}

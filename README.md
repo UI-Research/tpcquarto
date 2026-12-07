@@ -113,6 +113,29 @@ See [`template-slides.qmd`](template-slides.qmd) for a full example.
 
 ---
 
+### `tpc-beamer` — PDF Slides
+
+A beamer presentation that matches the `tpc-revealjs` slides as closely as a PDF allows. It uses the same custom classes, so a deck can switch between the two formats by changing only the `format:` line. Rendering requires a LaTeX installation (for example, `quarto install tinytex`).
+
+```yaml
+format:
+  tpc-beamer: default
+```
+
+See [`template-slides-beamer.qmd`](template-slides-beamer.qmd) for a full example.
+
+**Custom classes:** the same as `tpc-revealjs` (`.two-col` / `.col`, `.section-slide`, `.box-teal`, `.box-deepblue`, `.box-light`, `.note-box`, `.figure-label`). A level-one `#` heading also produces a dark blue section divider slide.
+
+**Options:** `smaller: true` shrinks body text to 70 percent and leaves headings at full size, as it does in `tpc-revealjs`.
+
+```yaml
+format:
+  tpc-beamer:
+    smaller: true
+```
+
+---
+
 ## Planned Formats
 
 - **`tpc-pdf`** — PDF factsheet via LaTeX

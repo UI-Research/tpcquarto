@@ -5,3 +5,5 @@ _extensions/nikhitaairi/tpc/fonts/AvenirTPC-Italic.ttf
 
 /.quarto/
 **/*.quarto_ipynb
+
+.scratch/
