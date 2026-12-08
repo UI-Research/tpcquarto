@@ -109,7 +109,11 @@
 }
 
 % ── Logo and progress bar (bottom) ──────────────────────────────────────────
+% The title slide puts the frontmatter field from the document header on the left of the logo row.
 \setbeamertemplate{footline}{%
+  \ifdefined\tpcfrontmatter\ifnum\insertframenumber=1
+    \hspace*{6.5mm}\parbox[b]{0.8\paperwidth}{\raggedright\color{tpcdarkgray}\tpcsize{8}{10.5}\tpcfrontmatter}%
+  \fi\fi
   \hfill\includegraphics[height=4.2mm]{\tpcextdir logo.png}\hspace*{2mm}%
   \par\vskip1.8mm
   \begin{tikzpicture}
