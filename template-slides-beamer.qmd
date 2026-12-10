@@ -4,6 +4,7 @@ subtitle: "A short subtitle or description"
 date: "Month Year"
 author:
   - name: "Author Name"
+frontmatter: "A disclaimer or thanks for the bottom of the title slide"
 format:
   tpc-beamer: default
 ---

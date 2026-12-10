@@ -25,7 +25,8 @@ function Meta(meta)
   local includes = meta["header-includes"] or pandoc.List()
   if includes.t ~= "List" then includes = pandoc.List({ includes }) end
   local scale = meta.smaller and "\\def\\tpcscale{0.7}\n" or ""
-  includes:insert(1, pandoc.MetaBlocks({ latex("\\def\\tpcextdir{" .. ext_dir .. "}\n" .. scale .. header) }))
+  local note = meta["frontmatter"] and ("\\def\\tpcfrontmatter{" .. write_latex({ pandoc.Plain(meta["frontmatter"]) }) .. "}\n") or ""
+  includes:insert(1, pandoc.MetaBlocks({ latex("\\def\\tpcextdir{" .. ext_dir .. "}\n" .. scale .. note .. header) }))
   meta["header-includes"] = includes
   return meta
 end

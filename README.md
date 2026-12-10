@@ -134,6 +134,12 @@ format:
     smaller: true
 ```
 
+A `frontmatter:` field in the document header prints a short note, such as a disclaimer or thanks, in small gray text at the bottom left of the title slide.
+
+```yaml
+frontmatter: "The views expressed are those of the author."
+```
+
 ---
 
 ## Planned Formats
